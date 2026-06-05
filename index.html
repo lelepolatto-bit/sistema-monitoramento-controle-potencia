@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Monitoramento e Controle de Potência</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Simulacao + modelo computacional + dashboard didatico</p>
+        <h1>Sistema de Monitoramento e Controle de Potência</h1>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Abas do dashboard">
+      <button class="tab-button active" data-tab="geral">Visao geral</button>
+      <button class="tab-button" data-tab="osciloscopio">Osciloscopio</button>
+      <button class="tab-button" data-tab="medicoes">Medicoes</button>
+      <button class="tab-button" data-tab="comparacoes">Comparacoes</button>
+      <button class="tab-button" data-tab="dados">Dados</button>
+    </nav>
+
+    <section id="tab-geral" class="tab-page active">
+      <section class="top-control-main">
+        <label class="inline-field" for="modeSelect"><span>Tipo de circuito</span>
+          <select id="modeSelect">
+            <option>Detector de passagem por zero</option>
+            <option selected>Retificador controlado de meia onda</option>
+            <option>Retificador controlado de onda completa</option>
+            <option>Controlador CA</option>
+          </select>
+        </label>
+
+        <label class="inline-field" for="testName"><span>Nome do ensaio</span>
+          <input id="testName" value="ensaio_meia_onda_alpha" autocomplete="off">
+        </label>
+      </section>
+
+      <section class="overview-lab">
+        <article class="control-block alpha-console">
+          <label for="alphaInput">Angulo de disparo alfa</label>
+          <div class="alpha-readout"><strong id="alphaValue">90 graus</strong></div>
+          <div class="inline-control">
+            <input id="alphaInput" type="range" min="0" max="179" value="90">
+            <input id="alphaNumber" type="number" min="0" max="179" value="90">
+            <span class="unit">graus</span>
+          </div>
+          <div class="source-row">
+            <label>Entrada (Vrms)<input id="sourceVoltageInput" type="number" min="1" max="220" step="0.1" value="12"></label>
+            <label>Carga (ohms)<input id="loadResistanceInput" type="number" min="1" max="1000" step="0.1" value="24"></label>
+          </div>
+          <label for="pulseInput">Pulso no gate</label>
+          <div class="inline-control">
+            <input id="pulseInput" type="number" min="50" max="10000" value="1000">
+            <span class="unit">us</span>
+          </div>
+          <div class="button-row">
+            <button id="startRun">Gerar ponto</button>
+            <button id="stopRun">Gerar varredura</button>
+          </div>
+        </article>
+
+        <article class="panel chart-panel voltage-focus">
+          <div class="panel-title">
+            <h2>Tensao na carga</h2>
+            <span>tensao (V) x tempo (ms)</span>
+          </div>
+          <canvas id="loadVoltageChart" width="760" height="380"></canvas>
+          <div id="chartTooltip" class="chart-tooltip" hidden></div>
+        </article>
+
+        <article class="panel circuit-panel">
+          <div class="panel-title">
+            <h2>Exemplo de montagem</h2>
+            <span id="circuitExampleLabel">retificador meia onda</span>
+          </div>
+          <div class="example-stack">
+            <div class="example-item">
+              <span>Montagem</span>
+              <img id="circuitImage" src="assets/montagem_meia_onda_usuario_tema.png" alt="Exemplo de montagem do circuito">
+            </div>
+            <div class="example-item">
+              <span>Grafico teorico</span>
+              <img id="waveformImage" src="assets/grafico_meia_onda.png" alt="Grafico teorico do circuito selecionado">
+            </div>
+          </div>
+        </article>
+
+        <section class="metrics-grid wide metrics-panel">
+          <article class="metric-card"><span>Vrms carga</span><strong id="vrmsValue">-</strong></article>
+          <article class="metric-card"><span>Irms carga</span><strong id="irmsValue">-</strong></article>
+          <article class="metric-card"><span>Potencia media</span><strong id="powerValue">-</strong></article>
+          <article class="metric-card"><span>Fator de potencia</span><strong id="pfValue">-</strong></article>
+          <article class="metric-card"><span>Frequencia</span><strong id="freqValue">-</strong></article>
+          <article class="metric-card"><span>Periodo ZCD</span><strong id="periodoValue">-</strong></article>
+          <article class="metric-card"><span>Atraso calculado</span><strong id="delayValue">-</strong></article>
+          <article class="metric-card"><span>Temperatura</span><strong id="tempValue">-</strong></article>
+        </section>
+      </section>
+    </section>
+
+    <section id="tab-osciloscopio" class="tab-page">
+      <section class="scope-grid">
+        <article class="panel"><div class="panel-title"><h2>Tensao</h2><span>Vrms no tempo</span></div><canvas id="voltageChart" width="560" height="260"></canvas></article>
+        <article class="panel"><div class="panel-title"><h2>Corrente</h2><span>Irms no tempo</span></div><canvas id="currentChart" width="560" height="260"></canvas></article>
+        <article class="panel"><div class="panel-title"><h2>Potencia</h2><span>potencia media</span></div><canvas id="powerChart" width="560" height="260"></canvas></article>
+        <article class="panel"><div class="panel-title"><h2>ZCD e gate</h2><span>periodo / atraso</span></div><canvas id="zcdChart" width="560" height="260"></canvas></article>
+      </section>
+    </section>
+
+    <section id="tab-medicoes" class="tab-page">
+      <section class="workspace">
+        <article class="panel manual-panel">
+          <div class="panel-title">
+            <h2>Medicao manual complementar</h2>
+            <span>use se quiser registrar valor do osciloscopio</span>
+          </div>
+          <div class="manual-grid">
+            <label>Vrms carga<input id="vrmsInput" type="number" step="0.01" placeholder="V"></label>
+            <label>Irms carga<input id="irmsInput" type="number" step="0.001" placeholder="A"></label>
+            <label>Potencia<input id="powerInput" type="number" step="0.01" placeholder="W"></label>
+            <label>Observacao<input id="obsInput" type="text" placeholder="ex: alpha_90"></label>
+          </div>
+          <button id="addMeasurement">Adicionar medicao</button>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Medias do ensaio</h2><span>somente linhas MEDICAO</span></div>
+          <div id="summaryBox" class="summary-box"></div>
+        </article>
+      </section>
+    </section>
+
+    <section id="tab-comparacoes" class="tab-page">
+      <section class="workspace">
+        <article class="panel chart-panel">
+          <div class="panel-title"><h2>Comparacao alpha x saida</h2><span>Vrms / Irms / Potencia</span></div>
+          <canvas id="compareChart" width="900" height="340"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Por tipo de circuito</h2><span>media das medicoes</span></div>
+          <div id="modeCompare" class="summary-box"></div>
+        </article>
+      </section>
+    </section>
+
+    <section id="tab-dados" class="tab-page">
+      <section class="panel table-panel">
+        <div class="panel-title">
+          <h2>Tabela de dados</h2>
+          <span id="rowCount">0 registros</span>
+        </div>
+        <div class="button-row data-actions">
+          <button id="downloadCsv">Baixar CSV</button>
+          <button id="downloadReport">Gerar relatorio</button>
+          <button id="clearData">Limpar dados</button>
+          <input id="fileInput" type="file" accept=".csv,text/csv">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>tipo</th><th>ensaio</th><th>circuito</th><th>tempo_ms</th><th>zcd</th><th>periodo_us</th><th>freq_hz</th><th>alpha</th><th>atraso_us</th><th>pulso_us</th><th>Vrms medido</th><th>Vrms teorico</th><th>erro V</th><th>Irms</th><th>Potencia</th><th>Temp</th><th>obs</th>
+              </tr>
+            </thead>
+            <tbody id="dataBody"></tbody>
+          </table>
+        </div>
+        <textarea id="reportText" class="report-hidden" readonly></textarea>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js?v=imagens-transparentes-20260605-1741"></script>
+</body>
+</html>
