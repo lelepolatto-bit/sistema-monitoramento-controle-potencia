@@ -202,6 +202,10 @@ h2 {
   align-items: stretch;
 }
 
+.overview-lab.no-circuit-example {
+  grid-template-columns: minmax(250px, 0.72fr) minmax(520px, 2.5fr);
+}
+
 .overview-lab .metrics-panel {
   grid-column: 1 / -1;
 }

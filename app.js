@@ -6,7 +6,7 @@ const state = {
   chartPoints: new Map(),
 };
 
-const ASSET_VERSION = 'imagens-transparentes-20260605-1741';
+const ASSET_VERSION = 'controlador-ca-sem-exemplo-20260605-1758';
 
 const fields = {};
 [
@@ -510,8 +510,13 @@ function updateExampleImages() {
   };
 
   if (fields.circuitExampleLabel) fields.circuitExampleLabel.textContent = labels[key];
-  if (fields.circuitImage) fields.circuitImage.src = `assets/${files[key][0]}?v=${ASSET_VERSION}`;
-  if (fields.waveformImage) fields.waveformImage.src = `assets/${files[key][1]}?v=${ASSET_VERSION}`;
+  const circuitPanel = document.querySelector('.circuit-panel');
+  const overview = document.querySelector('.overview-lab');
+  const hideExample = key === 'controlador_ca';
+  if (circuitPanel) circuitPanel.hidden = hideExample;
+  if (overview) overview.classList.toggle('no-circuit-example', hideExample);
+  if (!hideExample && fields.circuitImage) fields.circuitImage.src = `assets/${files[key][0]}?v=${ASSET_VERSION}`;
+  if (!hideExample && fields.waveformImage) fields.waveformImage.src = `assets/${files[key][1]}?v=${ASSET_VERSION}`;
 }
 
 function drawMultiChart(canvas, series, rows, options = {}) {
