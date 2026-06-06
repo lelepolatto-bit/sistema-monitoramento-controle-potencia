@@ -84,19 +84,11 @@ A etapa considerada no projeto usa:
 
 O sinal `P0` e ligado ao pino `D2` do Arduino Uno, que corresponde a `PD2/INT0`. Em uma rede de 60 Hz, existem duas passagens por zero a cada ciclo completo, portanto a frequencia esperada do sincronismo e aproximadamente:
 
-```text
-f_zcd = 2 * f_rede
-f_zcd = 2 * 60
-f_zcd = 120 Hz
-```
+<img width="615" height="416" alt="image" src="https://github.com/user-attachments/assets/14068b0d-2205-4d75-af8a-5e118bd85033" />
 
 O periodo esperado entre pulsos consecutivos do detector e:
 
-```text
-T_zcd = 1 / 120
-T_zcd = 0,008333 s
-T_zcd = 8333 us
-```
+<img width="257" height="162" alt="image" src="https://github.com/user-attachments/assets/b95c2205-6e61-4080-9acd-2eb822b2a42a" />
 
 Esse valor aparece no dashboard como `Periodo ZCD`.
 
@@ -129,16 +121,11 @@ Mapeamento usado na simulacao:
 
 O angulo de disparo `alpha` define em que ponto do semiciclo o SCR ou TRIAC deve receber o pulso de gate. Para rede de 60 Hz:
 
-```text
-T_rede = 1 / 60 = 16,666 ms
-T_meio_ciclo = 8,333 ms = 8333 us
-```
+<img width="261" height="140" alt="image" src="https://github.com/user-attachments/assets/5130b1f6-6dca-46d2-9073-e969e12c0bca" />
 
 Como `alpha` varia de `0` a `180` graus em um semiciclo:
 
-```text
-atraso_us = (alpha / 180) * 8333
-```
+<img width="296" height="82" alt="image" src="https://github.com/user-attachments/assets/a5f19bfb-4b93-43c7-a251-81841a61e089" />
 
 Exemplos:
 
@@ -172,30 +159,21 @@ O retificador controlado de meia onda utiliza um SCR em serie com a carga. Duran
 
 Para carga resistiva, considerando entrada `V_s` em RMS:
 
-```text
-V_m = sqrt(2) * V_s
-```
+<img width="200" height="65" alt="image" src="https://github.com/user-attachments/assets/0543e7f7-742d-4518-8635-8d43ca5fdb25" />
 
 A tensao eficaz teorica na carga e calculada por:
 
-```text
-Vrms_meia = V_m * sqrt( (1 / (2*pi)) * integral_alpha_pi(sin^2(theta) dtheta) )
-```
+<img width="491" height="107" alt="image" src="https://github.com/user-attachments/assets/68e4cef1-0ec9-4fe4-8739-7fc854596a0f" />
 
 Como:
 
-```text
-integral_alpha_pi(sin^2(theta) dtheta)
-  = ((pi - alpha) / 2) + (sin(2*alpha) / 4)
-```
+<img width="434" height="97" alt="image" src="https://github.com/user-attachments/assets/31d5109b-aec3-44e8-85bc-2cb7069f1f97" />
 
 Entao:
 
-```text
-Vrms_meia = V_m * sqrt( [((pi - alpha)/2) + (sin(2*alpha)/4)] / (2*pi) )
-```
+<img width="437" height="121" alt="image" src="https://github.com/user-attachments/assets/4f447b7e-1eaf-41bf-99b3-40846e5f68d1" />
 
-Esse e o modelo usado para representar a reducao da tensao eficaz quando o angulo `alpha` aumenta.
+sse e o modelo usado para representar a reducao da tensao eficaz quando o angulo `alpha` aumenta.
 
 ## Retificador controlado de onda completa
 
@@ -203,9 +181,7 @@ O retificador controlado de onda completa usa dispositivos controlados para cond
 
 Para carga resistiva, o modelo ideal adotado no dashboard e:
 
-```text
-Vrms_onda_completa = V_m * sqrt( [((pi - alpha)/2) + (sin(2*alpha)/4)] / pi )
-```
+<img width="411" height="127" alt="image" src="https://github.com/user-attachments/assets/affa2902-c1ae-446d-aa6c-31c847c9f55d" />
 
 A diferenca em relacao ao caso de meia onda esta no denominador. Como ha conducao nos dois semiciclos, a contribuicao eficaz ocorre duas vezes por periodo da rede.
 
@@ -222,27 +198,21 @@ O modelo computacional segue a mesma ideia de integracao por semiciclo usada na 
 O dashboard usa como padrao:
 
 ```text
-V_s = 12 Vrms
+Vs = 12 Vrms
 R = 24 ohms
 f = 60 Hz
-T_zcd = 8333 us
+Tzcd = 8333 us
 ```
 
 A partir da tensao eficaz calculada ou importada, sao obtidas as demais grandezas:
 
-```text
-Irms = Vrms / R
-```
+<img width="189" height="125" alt="image" src="https://github.com/user-attachments/assets/bed14b20-7ec9-4df5-a270-01d3449c2a94" />
 
 <img width="100" height="68" alt="image" src="https://github.com/user-attachments/assets/36a0560c-d7f8-4f58-bc51-6b7a2de4f268" />
 
-```text
-S = V_s * Irms
-```
+<img width="305" height="64" alt="image" src="https://github.com/user-attachments/assets/44ba7014-59a0-4117-bcd7-b610f3ef4f52" />
 
-```text
-FP = P / S
-```
+<img width="305" height="82" alt="image" src="https://github.com/user-attachments/assets/2a0359d5-7316-4d65-8c96-5ba585717535" />
 
 Onde:
 
