@@ -1,4 +1,7 @@
-# Sistema de Monitoramento e Controle de Potencia
+
+# Sistema de Monitoramento e Controle de Potencia<img width="2172" height="724" alt="ChatGPT Image 6 de jun  de 2026, 10_50_14" src="https://github.com/user-attachments/assets/4270c2a6-5ee2-452b-8e18-18954736cfc9" />
+
+
 
 Dashboard didatico para simulacao, monitoramento e analise de conversores estaticos monofasicos aplicados ao ensino de eletronica de potencia.
 
