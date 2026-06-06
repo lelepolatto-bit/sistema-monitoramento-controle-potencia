@@ -1,5 +1,17 @@
-﻿# Sistema de Monitoramento e Controle de Potência
+# Sistema de Monitoramento e Controle de Potencia
 
-Dashboard didático para simulação e análise de conversores estáticos monofásicos.
+Dashboard didatico para simulacao, monitoramento e analise de conversores estaticos monofasicos.
 
-Publicado como site estático para visualização dos gráficos, tabelas e modelos computacionais do projeto.
+Site publicado:
+
+https://sistema-monitoramento-potencia.vercel.app/
+
+## Documentacao
+
+- `docs/README_PROJETO_COMPLETO.md`: visao geral do projeto.
+- `docs/ESTRUTURA_LOCAL.md`: organizacao da pasta local da IC.
+- `docs/COMUNICACAO_COM_DASHBOARD.md`: como conectar circuito externo ou Proteus via COM.
+
+## Observacao
+
+O dashboard pode operar com modelo computacional interno e tambem receber dados de uma porta COM local, quando o navegador e o circuito estiverem configurados para comunicacao serial.
