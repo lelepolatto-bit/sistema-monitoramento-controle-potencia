@@ -234,9 +234,7 @@ A partir da tensao eficaz calculada ou importada, sao obtidas as demais grandeza
 Irms = Vrms / R
 ```
 
-```text
-P = Vrms^2 / R
-```
+<img width="100" height="68" alt="image" src="https://github.com/user-attachments/assets/36a0560c-d7f8-4f58-bc51-6b7a2de4f268" />
 
 ```text
 S = V_s * Irms
@@ -252,36 +250,6 @@ Onde:
 - `P` e a potencia media dissipada na carga resistiva;
 - `S` e a potencia aparente considerada a partir da fonte;
 - `FP` e o fator de potencia estimado.
-
-O dashboard tambem calcula uma temperatura estimada para fins didaticos:
-
-```text
-temperatura = 28 + 1,8 * P
-```
-
-Essa temperatura nao representa uma medicao fisica real de componente; ela funciona como indicador visual associado ao aumento de potencia no ensaio.
-
-## Exemplo numerico
-
-Para `V_s = 12 Vrms`, `R = 24 ohms` e `alpha = 90 graus`:
-
-```text
-V_m = sqrt(2) * 12 = 16,97 V
-```
-
-```text
-atraso_us = (90 / 180) * 8333 = 4167 us
-```
-
-Para meia onda:
-
-```text
-Vrms_meia ~= 6,0 V
-Irms ~= 6,0 / 24 = 0,25 A
-P ~= 6,0^2 / 24 = 1,5 W
-```
-
-Esses valores sao coerentes com a faixa mostrada no dashboard para o ensaio de meia onda com `alpha = 90 graus`.
 
 ## Dashboard web
 
@@ -351,19 +319,6 @@ O dashboard aceita importacao de dados em CSV na aba `Dados`. Um arquivo pode co
 tipo,ensaio,circuito,tempo_ms,alpha_graus,atraso_us,pulso_gate_us,periodo_zcd_us,frequencia_hz,vrms_v,irms_a,potencia_w,vrms_teorico_v,irms_teorico_a,potencia_teorica_w,erro_vrms_v,temperatura_c,observacao
 medicao,ensaio_meia_onda_alpha,Retificador controlado de meia onda,0,90,4167,1000,8333,60,5.926,0.2469,1.463,6.000,0.2500,1.500,-0.074,30.63,alpha_90
 ```
-
-As colunas mais importantes para os graficos e comparacoes sao:
-
-- `alpha_graus`;
-- `atraso_us`;
-- `periodo_zcd_us`;
-- `frequencia_hz`;
-- `vrms_v`;
-- `irms_a`;
-- `potencia_w`;
-- `vrms_teorico_v`;
-- `potencia_teorica_w`;
-- `erro_vrms_v`.
 
 ## Comunicacao com circuito externo
 
@@ -443,39 +398,6 @@ IC pablito/
 
 Essa organizacao separa relatorio, simulacoes Proteus, firmwares, dashboard, documentacao, arquivos de placa e referencias antigas.
 
-## Resultados esperados
-
-Para entrada de `12 Vrms`, carga resistiva e rede de `60 Hz`, espera-se:
-
-- `Periodo ZCD` proximo de `8333 us`;
-- `Frequencia` de rede igual a `60 Hz`;
-- `Atraso calculado` proporcional ao angulo `alpha`;
-- maior tensao eficaz para `alpha` baixo;
-- menor tensao eficaz para `alpha` alto;
-- potencia diminuindo conforme o intervalo de conducao diminui;
-- onda de meia onda conduzindo apenas no semiciclo positivo;
-- onda completa conduzindo nos dois semiciclos retificados;
-- controlador CA mantendo caracteristica alternada com controle de fase.
-
-## Limitacoes
-
-O projeto foi desenvolvido com foco em simulacao, modelagem computacional e dashboard didatico. A estrutura permite continuidade para ensaios fisicos, mas a validacao completa em bancada depende da montagem, instrumentacao e coleta experimental.
-
-Os resultados apresentados pelo dashboard devem ser interpretados como apoio de analise e ensino. Para uso experimental, os valores devem ser comparados com medicoes reais obtidas por instrumentos adequados.
-
-## Trabalhos futuros
-
-Possiveis evolucoes:
-
-- concluir integracao fisica completa com hardware;
-- implementar leitura direta por Web Serial no dashboard publicado;
-- usar ESP32 para aquisicao e envio de dados;
-- integrar Raspberry Pi como intermediario de comunicacao;
-- registrar dados em banco de dados;
-- adicionar novas topologias de conversores;
-- ampliar comparacoes entre simulacao Proteus, modelo teorico e bancada real;
-- gerar relatorios em formato ABNT diretamente pelo dashboard.
-
 ## Documentacao complementar
 
 - [`docs/README_PROJETO_COMPLETO.md`](docs/README_PROJETO_COMPLETO.md)
@@ -484,4 +406,4 @@ Possiveis evolucoes:
 
 ## Autoria
 
-Projeto desenvolvido como parte de Iniciacao Cientifica em eletronica de potencia, com foco em simulacao, controle, monitoramento e visualizacao didatica de conversores estaticos monofasicos.
+Projeto desenvolvido como parte de Iniciacao Cientifica - Desenvolvimento de Sistema de Monitoramento e Controle de Potência para Aplicações Didáticas em Eletrônica de Potência
